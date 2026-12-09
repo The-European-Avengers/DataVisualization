@@ -4,26 +4,81 @@
 \section{Conclusion and Discussion}
 \label{sec:conclusion}
 
-TODO --- Summarise what the group achieved and how it was achieved, which
-challenges you faced, and how the course could be improved.
+We set out to replace the common impressions about Danish housing with
+something we could examine, and the project delivered that on both the data
+side and the visualisation side. We built a complete pipeline from two raw
+StatBank exports and a boundary file to a balanced panel of $1{,}980$ records,
+and on top of it a dashboard of thirteen linked views that answers each of the
+questions in Section~\ref{sec:objectives} directly. The substantive finding is
+that Danish housing affordability is a story about divergence rather than
+decline: nationally the ratio rose from $3.45$ to $5.73$ between 1995 and 2024,
+which is unremarkable, while the gap between the most and least affordable
+province widened from $4.0$ to $11.7$ years of income, which is not.
+
+The methodological finding, which we did not expect to be the more interesting
+of the two, is how much the answer depends on the denominator. The same prices
+yield a ratio of $8.8$ or $23.9$ in Byen København in 2024 depending on whether
+a couple or a single person is doing the buying, and the same city yields
+$15.21$ or $9.84$ depending on whether houses or flats are counted. A single
+affordability number for a country is not a summary of these figures so much as
+a replacement for them.
+
+\subsection*{Challenges}
+
+Three difficulties took most of our time. The first was reconciling the two
+registers, since housing is reported quarterly and income annually, and the
+quarters with no recorded sales are published as a price of zero rather than as
+missing. Treating those as missing and weighting the remaining quarters by
+their sales count, as described in Section~\ref{sec:processing}, was necessary
+to avoid a silent bias on Bornholm.
+
+The second was keeping thirteen views coherent. Charts are easy to add and
+difficult to keep consistent, and most of the implementation effort went into
+shared state, a common chart frame and a single year playhead rather than into
+the charts themselves. The payoff is that a filter set anywhere holds
+everywhere, which is what makes the dashboard usable as one instrument.
+
+The third was colour. We found that an eleven-category palette cannot be made
+reliably distinguishable under colour vision deficiency, and we built a
+validator that simulates the three dichromacies~\cite{machado2009} and measures
+the smallest perceptual distance between any two provinces. Grouping the
+provinces into four hue families by area improved matters considerably, but the
+palette in the submitted version was ultimately chosen by hand for its visual
+character and does not clear the threshold. We have documented that honestly in
+Section~\ref{sec:design} rather than quietly lowering the bar, and the
+dashboard compensates by labelling every mark directly and providing a table
+view everywhere.
+
+\subsection*{How the course could be improved}
+
+The course gave us a clear grounding in encoding choices, and the project was
+the right size to apply it. Two changes would have helped. The colour material
+concentrated on sequential and diverging scales, where the right answer is
+largely settled, whereas categorical palettes beyond about eight classes are
+both more common in student projects and much harder to get right; a session on
+that problem, including simulation tools, would have saved us considerable
+trial and error. An intermediate checkpoint in which groups demonstrate a
+prototype to another group would also help, since we discovered late that
+readers did not use our views in the order we had assumed.
 
 \subsection*{Work plan}
 
-TODO --- Optional but recommended: a short table of the weekly deadlines and
-how the modules and responsibilities were delegated among the four team
-members.
-
 \begin{table}[H]
 \centering
+\small
 \caption{Work plan and delegation of responsibilities.}
 \label{tab:plan}
 \begin{tabularx}{\textwidth}{@{}l X l@{}}
 \toprule
-\textbf{Week} & \textbf{Task} & \textbf{Owner} \\
+\textbf{Weeks} & \textbf{Task} & \textbf{Owner} \\
 \midrule
-TODO & TODO & TODO \\
-TODO & TODO & TODO \\
-TODO & TODO & TODO \\
+1--2   & Topic selection, research questions, background research & Anders, Miguel \\
+3--5   & Data sourcing from StatBank; description, variables, special features & Jerzy, Leonardo \\
+5--6   & Processing pipeline: quarterly to annual, join, boundary simplification & Leonardo \\
+6--7   & Chart prototyping in a notebook; first draft of the figures & Anders \\
+7--10  & Dashboard: shared state, chart components, story view & Miguel \\
+10--12 & Globe and landscape views; palette work and the colour validator & Miguel \\
+12--13 & Final figures, report writing, demo video & All members \\
 \bottomrule
 \end{tabularx}
 \end{table}

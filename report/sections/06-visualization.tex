@@ -4,18 +4,65 @@
 \section{Visualization and Dashboard}
 \label{sec:visualization}
 
-\noindent The dashboard is available at \url{\dashboardurl}. The report can be
-downloaded as a manual directly from the dashboard (see
-Section~\ref{sec:musthaves}, feature~6).
+The dashboard is a single-page web application available at
+\url{\dashboardurl}, built in React and TypeScript, with the charts drawn as
+SVG through D3 scales and the two three-dimensional views in three.js. All
+figures referenced here are reproduced in Appendix~\ref{app:figures}. The
+report itself can be downloaded as a manual from the dashboard's navigation
+drawer, which satisfies the sixth must-have feature.
 
 \subsection{Design}
 \label{sec:design}
 
-TODO --- Describe how the data is displayed: the overall layout of the
-dashboard, the navigation between views, the filters, and the general
-ideas behind the design. For each view, justify the choice of visual
-encodings (position, length, colour, size, shape) and explain why the
-chosen encoding fits the question it answers.
+Our starting point was that the dataset has four dimensions, year, province,
+property type and household type, and that no single chart can carry all four.
+Rather than building one dense view, we built thirteen deliberately simple ones
+and made them share state. A control bar on every page holds the filters for
+the current chart together with a year slider and a play button, and those
+controls persist as the reader moves between views, so selecting four provinces
+on the map also narrows the line chart, the heat map and the bubble chart. This
+is the main design idea of the project: the reader builds a question by
+filtering, then changes the chart type to look at it from another angle.
+
+\paragraph{Visual encodings.}
+The encodings follow the usual ordering of perceptual accuracy, with position
+preferred for the quantities we most want readers to compare precisely. The
+price-to-income ratio is mapped to position along a common scale wherever the
+comparison matters most, which covers the ranked bars, the line charts, the box
+plots and the dumbbell chart. Colour is used for magnitude only in the
+choropleth and the heat map, where a single sequential ramp runs light to dark
+and is held fixed across all thirty years, so that a shade means the same thing
+in 1995 as in 2024. Size encodes a secondary quantity in exactly one place, the
+bubble chart, where the area of each circle is the number of sales, and that
+chart uses logarithmic axes on both price and income so that proportional
+relationships appear as straight diagonals.
+
+\paragraph{Colour as a grouping cue.}
+For the eleven provinces we deliberately avoided eleven unrelated hues. An
+eleven-way legend match is a search task, so the provinces are instead grouped
+into four areas, the Capital Region, the rest of Zealand, Funen and Jutland,
+with one hue family per area and one shade of that family per province. A
+reader places a mark in its area first and only then picks among one to four
+shades, which turns one hard task into two easy ones, and a chart shows the
+shape of the country without being asked to. Eleven categories is in any case
+beyond what any categorical palette can keep safely distinct under colour
+vision deficiency. We checked the shipped palette by simulating protanopia,
+deuteranopia and tritanopia with the model of Machado et al.~\cite{machado2009}
+and measuring the smallest CIELAB colour difference between any two provinces
+in each of the four views. The palette in the submitted version was chosen by
+hand for visual character rather than solved against that measure, and it does
+not meet the threshold we set ourselves. Colour therefore never carries
+identity on its own anywhere in the dashboard: every mark is labelled in place,
+the legend names each province beneath its area heading, and every chart has a
+table view holding the underlying numbers.
+
+\paragraph{Layout and navigation.}
+The ten standard charts are ordered as a sequence, with previous and next
+controls and a progress rail, because they answer the research questions in a
+deliberate order rather than forming a menu of equals. Two views sit outside
+it: the globe is the landing page, and the guided story walks through the
+national series with the events usually invoked to explain it annotated on the
+axis.
 
 \subsection{Must-Have Features}
 \label{sec:musthaves}
@@ -24,17 +71,18 @@ chosen encoding fits the question it answers.
 \centering
 \caption{Required features and where they are implemented.}
 \label{tab:musthaves}
+\small
 \begin{tabularx}{\textwidth}{@{}c X l@{}}
 \toprule
 \textbf{\#} & \textbf{Required feature} & \textbf{Where} \\
 \midrule
-1 & At least three types of graphs (e.g.\ bar chart, time series, box plot) & Figs.~\ref{fig:g1}--\ref{fig:g9} \\
-2 & At least one animated graph & Fig.~\ref{fig:g7} \\
-3 & An AI-generated graph, documented (platform + prompt + question answered) & Sec.~\ref{sec:aigraph} \\
-4 & At least nine graphs in total & Figs.~\ref{fig:g1}--\ref{fig:g9} \\
+1 & At least three types of graphs & Nine types, Table~\ref{tab:graphs} \\
+2 & At least one animated graph & Sec.~\ref{sec:interaction}, Fig.~\ref{fig:g5} \\
+3 & An AI-generated graph, documented & Sec.~\ref{sec:aigraph}, Fig.~\ref{fig:globe} \\
+4 & At least nine graphs in total & Thirteen, Table~\ref{tab:graphs} \\
 5 & Link to the dashboard in the report & Sec.~\ref{sec:visualization} \\
-6 & Option to download the report as a manual from the dashboard & TODO \\
-7 & A unique, custom visualization not available as a standard R/Python function & Sec.~\ref{sec:customviz} \\
+6 & Report downloadable as a manual from the dashboard & Navigation drawer \\
+7 & A unique, custom visualization & Sec.~\ref{sec:customviz}, Fig.~\ref{fig:landscape} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -42,113 +90,100 @@ chosen encoding fits the question it answers.
 \subsection{The Graphs}
 \label{sec:graphs}
 
-% ---------------------------------------------------------------------
-% One figure per graph. Replace the placeholder path with your image and
-% keep the \label so that Table~\ref{tab:musthaves} stays correct.
-% ---------------------------------------------------------------------
+Table~\ref{tab:graphs} lists the thirteen views, the type of each, the quantity
+it encodes and the research question from Section~\ref{sec:objectives} that it
+serves. The figures are collected in Appendix~\ref{app:figures}.
 
-\begin{figure}[H]
+\begin{table}[H]
 \centering
-% \includegraphics[width=\textwidth]{g1-price-timeseries.png}
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 1 --- TODO title.} Chart type, what it encodes, and which
-research question it answers.}
-\label{fig:g1}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 2 --- TODO title.} TODO description.}
-\label{fig:g2}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 3 --- TODO title.} TODO description.}
-\label{fig:g3}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 4 --- TODO title.} TODO description.}
-\label{fig:g4}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 5 --- TODO title.} TODO description.}
-\label{fig:g5}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 6 --- TODO title.} TODO description.}
-\label{fig:g6}
-\end{figure}
-
-% ---- Animated graph (must-have 2) -----------------------------------
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert key frames}}
-\caption{\textbf{Graph 7 --- animated graph.} TODO: show a few representative
-frames and describe what the animation adds. State the tool used
-(e.g.\ \texttt{gganimate}) and the variable mapped to time.}
-\label{fig:g7}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 8 --- TODO title.} TODO description.}
-\label{fig:g8}
-\end{figure}
-
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert image}}
-\caption{\textbf{Graph 9 --- TODO title.} TODO description.}
-\label{fig:g9}
-\end{figure}
+\footnotesize
+\caption{The views of the dashboard, their encodings and the questions they answer.}
+\label{tab:graphs}
+\begin{tabularx}{\textwidth}{@{}l l X c c@{}}
+\toprule
+\textbf{\#} & \textbf{Type} & \textbf{What it encodes} & \textbf{Q} & \textbf{Fig.} \\
+\midrule
+0  & 3D globe          & Denmark as nested blocks, height is the selected measure                  & 1   & \ref{fig:globe} \\
+1  & Choropleth map    & Ratio as a fixed sequential colour ramp, Bornholm as an inset             & 1a  & \ref{fig:g1} \\
+2  & Horizontal bars   & Ratio by province for one year, ranked, coloured east against west        & 2   & \ref{fig:g2} \\
+3  & Line chart        & Thirty years of the ratio, one line per province, labelled at its end     & 1a  & \ref{fig:g3} \\
+4  & Small multiples   & Price and income indexed to their own 1995 level, one panel per province  & 1   & \ref{fig:g4} \\
+5  & Animated bubble   & Income against price on log axes, area is sales, animated by year         & 1   & \ref{fig:g5} \\
+6  & Heat map          & Every province and year at once, rows sorted by the 2024 ratio            & 1a  & \ref{fig:g6} \\
+7  & Box plot          & Distribution of the eleven ratios within each year                        & 1   & \ref{fig:g7} \\
+8  & Dumbbell chart    & Couples against singles, the same price over two different incomes        & 1b  & \ref{fig:g8} \\
+9  & Grouped bars      & Houses against flats by province                                          & 3   & \ref{fig:g9} \\
+10 & Line chart        & Sales-weighted ratio east and west of the Great Belt                      & 2   & \ref{fig:g10} \\
+11 & Guided story      & The national series with annotated events, stepped through in seven stages & 1  & \ref{fig:story} \\
+12 & 3D landscape      & Eleven provinces by seven years as a field of bars                        & 1a  & \ref{fig:landscape} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \subsection{AI-Generated Graph}
 \label{sec:aigraph}
 
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert the AI-generated graph}}
-\caption{\textbf{AI-generated graph.} TODO description.}
-\label{fig:aigraph}
-\end{figure}
+The globe on the landing page (Figure~\ref{fig:globe}) is the AI-generated
+view. Denmark stands on a textured globe as a solid extruded block whose height
+encodes the measure chosen in its panel, namely price over income, sales,
+income, price or number of families, scaled against the largest value across
+all years. Zooming splits the block into east and west of the Great Belt, then
+the islands, then the eleven landsdele, so the same quantity is readable at
+four levels of aggregation; clicking a province opens its ranking.
 
 \begin{description}
-  \item[Platform.] TODO --- which AI platform/tool produced the graph.
-  \item[Prompt(s).] TODO --- the exact prompt(s) used, quoted verbatim.
-  \item[Question answered.] TODO --- which of the questions in
-        Section~\ref{sec:objectives} this graph answers.
-  \item[Post-processing.] TODO --- any manual corrections applied to the output.
+  \item[Question answered.] It serves research question~1 and its sub-question~1a,
+        giving the reader the national picture and the provincial breakdown of
+        the same measure before any conventional chart is shown.
+  \item[Platform and prompts.] \textbf{TODO (group):} state the platform used and
+        quote the prompts verbatim. This is a factual record of how the view was
+        produced and must be filled in by whoever generated it; it has deliberately
+        been left blank rather than reconstructed after the fact.
+  \item[Post-processing.] \textbf{TODO (group):} list the manual corrections applied
+        to the generated output, for example the extrusion geometry, the measure
+        selector, the normalisation control and the integration with the shared
+        year playhead.
 \end{description}
 
 \subsection{Custom Visualization}
 \label{sec:customviz}
 
-\begin{figure}[H]
-\centering
-\fbox{\parbox[c][4cm][c]{0.9\textwidth}{\centering TODO: insert the custom visualization}}
-\caption{\textbf{Custom visualization.} TODO description.}
-\label{fig:customviz}
-\end{figure}
+The landscape view (Figure~\ref{fig:landscape}) is our answer to the seventh
+must-have feature. It arranges the eleven provinces as lanes running away from
+the reader and seven sampled years as rows across them, and it draws the
+price-to-income ratio as the height of a bar at each intersection, so that
+thirty years of eleven series become a single surface that can be orbited and
+zoomed. A standing human figure at the head of each lane gives the heights a
+familiar reference, and the whole field grows from 1995 to 2024 when the
+playhead runs, with each row finishing its rise exactly as the playhead reaches
+its year.
 
-TODO --- Explain why this visualization cannot be produced by an existing
-R or Python function, how it was built (e.g.\ D3.js, hand-drawn), and what
-it shows that the standard charts do not.
+Neither the geometry nor the interaction is available as a function call in R
+or Python. The view is written directly against three.js, with its own
+instanced bar geometry, perspective camera and orbit controls, raycast picking
+so that hovering a bar or a figure reads out a province, and an animation
+schedule tying the growth of each row to the shared year state. Packages such
+as \texttt{plotly} or \texttt{rgl} can draw a three-dimensional bar chart, but
+not a scene with labelled lanes, human figures for scale, staged growth driven
+by an external playhead and picking linked to the rest of a dashboard. It earns
+its place analytically too, being the only view that shows the regional spread
+and the thirty-year trend in one image: the Copenhagen lanes rise steeply away
+from a floor that stays almost flat across Jutland.
 
 \subsection{Interaction}
 \label{sec:interaction}
 
-TODO --- Describe the interaction elements (filters, tooltips, brushing and
-linking, zoom, year slider, region selection) with referenced screenshots.
+Interaction is what makes thirteen simple views behave as one instrument, and
+four mechanisms do most of the work. \textbf{Shared filters} for property type,
+household type, income basis and province selection live in shared state rather
+than in any one chart, so a filter set on one page is still set on the next. A
+single \textbf{year playhead} drives every time-dependent view from the same
+clock, at a speed the reader can halve or double; the bubble chart
+(Figure~\ref{fig:g5}) shows most clearly what the animation adds, since the
+provinces visibly drift apart along the price axis while staying close on the
+income axis. \textbf{Selection is linked}, so clicking a province on the map, a
+bubble, a legend entry or a bar narrows every other chart to the same
+selection, and clicking a heat map cell moves the playhead to that year.
+Finally, everything is \textbf{directly readable}: each chart has a table view
+holding its numbers, tooltips give exact values, and lines are labelled at
+their end points rather than through a legend.

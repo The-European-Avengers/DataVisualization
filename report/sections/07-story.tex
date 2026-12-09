@@ -4,24 +4,128 @@
 \section{Story and Results}
 \label{sec:story}
 
+This section answers the questions set out in Section~\ref{sec:objectives}
+using the views described above. All figures quoted are price-to-income ratios
+computed on disposable income for one-family houses and all family types,
+unless stated otherwise, and all of them are readable from the dashboard's own
+table views. The short version is that our starting expectation was correct in
+direction but badly wrong in magnitude, and that almost everything interesting
+in this dataset is invisible at the national level.
+
 \subsection{How did house prices and income evolve over time?}
 
-TODO --- Tell the story of the data as seen in the visualizations. Cover
-the trend per province and the comparison of couples vs.\ singles. Refer
-explicitly to the relevant figures.
+Nationally the sales-weighted ratio rose from $3.45$ in 1995 to $5.73$ in 2024,
+which is a substantial deterioration but not a dramatic one. The guided story
+view (Figure~\ref{fig:story}) shows the shape behind that number: a long climb
+to a peak of $6.23$ in 2008, a fall after the financial crisis to $5.28$ by
+2012, a decade of slow recovery under low interest rates, and a flattening
+after 2022 that leaves the ratio at $5.73$, slightly below its 2020 level of
+$5.88$ and nowhere near the $3.45$ of 1995.
 
-\subsection{DK1 vs.\ DK2: is it better to live with a zip code above 5000?}
+The small multiples (Figure~\ref{fig:g4}) explain why the national figure is
+misleading, because they put price and income on the same indexed scale within
+each province. The gap between the two lines is the affordability squeeze, and
+it is of a completely different size in different parts of the country. In Byen
+København the average price of a one-family house rose by a factor of $7.2$
+between 1995 and 2024 while the average disposable family income rose by a
+factor of $3.0$. In Vestjylland over the same period the price rose by a factor
+of $2.8$ against an income factor of $2.3$. Prices outran incomes everywhere,
+which is what we expected, but in western Jutland they outran them by a little
+and in Copenhagen they outran them by a great deal.
 
-TODO --- Answer the question with evidence from the figures.
+The box plot (Figure~\ref{fig:g7}) makes the consequence explicit. Both the
+median and the spread of the eleven provincial ratios increase over the period,
+and the upper whisker pulls away far faster than the box. The distance between
+the most and the least affordable province grew from $4.0$ years of income in
+1995, when the range ran from $2.26$ in Bornholm to $6.28$ in Byen København,
+to $11.7$ years in 2024, when it ran from $3.51$ to $15.21$. Denmark did not
+become uniformly less affordable. It became a much less uniform country.
+
+\subsection{Couples and singles}
+
+The dumbbell chart (Figure~\ref{fig:g8}) holds the price constant and changes
+only the income it is divided by. The result is the largest single effect we
+found anywhere in the data. In Byen København in 2024 the average house costs
+$8.8$ years of a couple's disposable income and $23.9$ years of a single
+person's. Even in Bornholm, the most affordable province, the same comparison
+is $2.4$ against $5.3$. The gap widens with the price level, so the provinces
+that are least affordable for couples are disproportionately worse for singles.
+This is worth stating carefully: both ends of each dumbbell divide the same
+average sale price by the respective group's income, so the chart shows what
+the average home would cost relative to each group's means, not what each group
+actually pays. Single buyers in practice buy smaller and cheaper homes, or
+rent, so the single figure is a measure of exclusion from the average home
+rather than a record of observed purchases.
+
+\subsection{Is it better to live east or west of the Great Belt?}
+
+The east-west view (Figure~\ref{fig:g10}) divides the provinces at postal code
+5000, with Zealand, its islands and Bornholm to the east and Funen and Jutland
+to the west, and plots a sales-weighted ratio for each side. The two sides
+start close together, at $3.94$ in the east against $3.14$ in the west in 1995,
+and they separate steadily. By 2024 the east stands at $7.21$ and the west at
+$4.76$. The difference between the halves of the country therefore grew from
+roughly $0.8$ years of income to roughly $2.5$.
+
+The honest qualification is that this split is a weaker description of the data
+than it first appears. The ranked bars (Figure~\ref{fig:g2}) show that the
+eastern group contains both the four least affordable provinces and some of the
+most affordable ones, since Vest- og Sydsjælland at $4.23$ and Bornholm at
+$3.51$ sit below Østjylland at $6.34$ and Fyn at $4.99$. The Great Belt is
+genuinely a dividing line in the aggregate, but the real structure is the
+distance from Copenhagen rather than the strait, and a reader looking only at
+the two-line chart would draw a tidier conclusion than the province-level data
+supports.
 
 \subsection{Is it worth living in Copenhagen?}
 
-TODO --- Compare income and price levels and discuss the resulting
-affordability.
+Both of our expectations about Copenhagen held, and the second overwhelmed the
+first. Average incomes in Byen København are the highest in the country, but
+the price level is far enough above the rest that the higher income does not
+compensate. Byen København is the least affordable province in every year of
+the panel, and its ratio of $15.21$ in 2024 is $1.5$ times that of the next
+province, Københavns omegn at $10.46$, and more than four times that of
+Bornholm.
 
-\subsection{Expectations vs.\ findings}
+The grouped bars (Figure~\ref{fig:g9}) add the qualification that matters most
+here. Houses are a thin market in the city centre, with $1{,}059$ recorded
+sales in 2024 against $4{,}568$ for owner-occupied flats, so the house ratio
+describes a market that few buyers actually enter. On flats, which is what
+people in Byen København overwhelmingly buy, the 2024 ratio is $9.84$ rather
+than $15.21$. That is a materially better figure and still the worst in the
+country. The answer to the question is therefore that the higher Copenhagen
+income does not make up for the higher Copenhagen prices, but that the gap is
+noticeably smaller than the headline house figure suggests, and anyone quoting
+the house number for the city centre is quoting a thin market.
 
-TODO --- What were your expectations and how close were they to what the
-data revealed? What did you learn about the data by using your
-visualizations? How well does the visualization work, and how could it be
-improved further?
+\subsection{Expectations against findings}
+
+We began from the expectation that prices and incomes would both be higher in
+expensive provinces, that prices would have outrun incomes since 1995, and
+therefore that housing would have become less affordable. All three held. What
+we did not anticipate was how little of the story survives aggregation. We
+expected a national trend with regional variation around it; what the data
+actually contains is a divergence, in which the national average is a number
+that describes no particular province well and conceals a gap that has roughly
+tripled.
+
+The second thing we learned concerns the measure rather than the country. A
+price-to-income ratio is simple and comparable, which is why it is standard in
+housing research~\cite{oecd}, but it is sensitive to its denominator in a way
+that is easy to forget. Our ratio divides by average family income for a chosen
+family type, whereas the OECD's published indicator divides by disposable
+income per head, so our figures are not directly comparable with theirs. The
+couples and singles comparison brought the same point home from the other
+direction: the same prices produce an affordability picture that varies by
+nearly a factor of three depending on which household is doing the dividing.
+
+As for the visualisations, the linked filters and the shared playhead worked
+better than we expected, and the animated bubble chart communicates the
+divergence in seconds where the static charts need a paragraph. Two weaknesses
+are clear. The eleven-province palette does not keep its categories separable
+under colour vision deficiency, which we document rather than hide in
+Section~\ref{sec:design}, and the dashboard asks the reader to move between
+thirteen views to assemble a full answer, so anyone stopping after the first
+two gets a less nuanced picture than the data supports. The first improvements
+would be to resolve the palette against the separation measure we already have,
+to allow two charts side by side, and to add real rather than nominal series.

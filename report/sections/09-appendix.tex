@@ -1,0 +1,145 @@
+%======================================================================
+%  Appendix A: Figures
+%======================================================================
+\appendix
+\section{Figures}
+\label{app:figures}
+
+This appendix reproduces the thirteen views of the dashboard referenced in
+Section~\ref{sec:visualization}. Each is a screenshot of the live dashboard,
+taken with the default filters, namely one-family houses, all families and
+disposable income, unless the caption says otherwise.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g0-globe-2.png}
+\caption{\textbf{View 0, the globe (AI-generated, Section~\ref{sec:aigraph}).}
+Denmark is extruded from a textured globe, the height encoding the measure
+chosen in the panel, here the number of properties sold in 2024. Zooming splits
+the block into east and west, then the islands, then the eleven landsdele.}
+\label{fig:globe}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g1-choropleth.png}
+\caption{\textbf{View 1, choropleth map.} Price-to-income ratio by province in
+2024, with Bornholm drawn as an inset. The sequential ramp is held fixed across
+all thirty years, so a shade is comparable between years. Clicking a province
+adds it to the shared filter.}
+\label{fig:g1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g2-ranking.png}
+\caption{\textbf{View 2, horizontal bars.} The eleven provinces ranked by the
+2024 ratio, coloured by side of the Great Belt. Byen København at $15.21$ is
+roughly $1.5$ times Københavns omegn and more than four times Bornholm. The
+eastern group holds both the least and some of the most affordable provinces.}
+\label{fig:g2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g3-lines.png}
+\caption{\textbf{View 3, line chart.} Thirty years of the ratio, one line per
+province, each labelled at its own end point so that no legend lookup is
+needed. The Copenhagen lines pull away from a flat floor after about 2000.}
+\label{fig:g3}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g4-small-multiples.png}
+\caption{\textbf{View 4, small multiples.} Price and income indexed to their own
+1995 level within each province, so the gap between the two lines is the
+affordability squeeze. Panels are ordered by that gap in 2024. Compare Byen
+København, where price reaches more than $7\times$ its 1995 level against an
+income of about $3\times$, with Vestjylland at roughly $2.8\times$ and
+$2.3\times$.}
+\label{fig:g4}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g5-bubble.png}
+\caption{\textbf{View 5, animated bubble chart (the animated graph,
+Section~\ref{sec:interaction}).} Average income against average price on
+logarithmic axes, bubble area is the number of sales, and the dashed diagonals
+mark constant price-to-income ratios. Pressing play moves all eleven provinces
+through the years at once, and the divergence appears as the provinces drifting
+across the diagonals.}
+\label{fig:g5}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g6-heatmap.png}
+\caption{\textbf{View 6, heat map.} One cell per province and year, rows sorted
+by the 2024 ratio, giving all $330$ province-year combinations in one image.
+Clicking a cell moves the shared playhead to that year.}
+\label{fig:g6}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g7-boxplot.png}
+\caption{\textbf{View 7, box plot.} The distribution of the eleven provincial
+ratios within each year. The rising median shows the country becoming less
+affordable; the lengthening box and upper whisker show the provinces drifting
+apart, which is the larger effect.}
+\label{fig:g7}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g8-dumbbell-family.png}
+\caption{\textbf{View 8, dumbbell chart.} The same average sale price divided by
+a couple's income and by a single person's. In Byen København the 2024 figures
+are $8.8$ and $23.9$ years. Both ends use the same price, so the single figure
+measures exclusion from the average home rather than observed purchases.}
+\label{fig:g8}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g9-house-flats.png}
+\caption{\textbf{View 9, grouped bars.} Houses against owner-occupied flats by
+province in 2024. In Byen København the house bar rests on $1{,}059$ sales
+against $4{,}568$ for flats, so the flat ratio of $9.84$ describes the market
+most buyers there actually enter, rather than the house ratio of $15.21$.}
+\label{fig:g9}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{g10-east-west.png}
+\caption{\textbf{View 10, east against west.} Sales-weighted ratio for the
+provinces either side of the Great Belt, split at postal code 5000. The two
+sides separate from $3.94$ against $3.14$ in 1995 to $7.21$ against $4.76$ in
+2024. The inset shows which provinces fall on each side.}
+\label{fig:g10}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{story-page.png}
+\caption{\textbf{View 11, the guided story.} The national sales-weighted series
+stepped through in seven stages, with the events usually invoked to explain it
+marked on the axis. The side panel states plainly that the named causes are
+context from the literature rather than something the two series can establish
+on their own.}
+\label{fig:story}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{landscape-page.png}
+\caption{\textbf{View 12, the landscape (the custom visualization,
+Section~\ref{sec:customviz}).} Eleven provinces as lanes and seven sampled
+years as rows, with the ratio drawn as bar height, built directly in three.js.
+The human figure at each lane head gives the heights a familiar reference. The
+field grows from 1995 to 2024 as the shared playhead runs.}
+\label{fig:landscape}
+\end{figure}
