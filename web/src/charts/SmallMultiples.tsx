@@ -215,7 +215,7 @@ export function SmallMultiples() {
                       the dot is the only thing tying this grid to the rest of
                       the dashboard: the same province is the same colour in
                       the line chart, the bubbles and the landscape, and the
-                      dots of one region are shades of one hue.
+                      dots of one area are shades of one hue.
                     */}
                     <circle
                       cx={M.left + 3}

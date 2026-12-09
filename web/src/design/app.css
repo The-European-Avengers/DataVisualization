@@ -1355,29 +1355,29 @@ text.legend-mid {
 }
 
 /*
-  The legend grouped by region: five clusters, each a region name over the
-  provinces drawn in its hue. The clusters wrap as units, so a region never
+  The legend grouped by area: four clusters, each an area name over the
+  provinces drawn in its hue. The clusters wrap as units, so an area never
   splits across two rows and leaves one of its shades stranded.
 */
-.legend-regions {
+.legend-areas {
   flex-wrap: wrap;
   gap: 8px 22px;
   align-items: flex-start;
 }
-.legend-region {
+.legend-area {
   display: flex;
   flex-direction: column;
   gap: 2px;
   align-items: flex-start;
 }
-.legend-region-name {
+.legend-area-name {
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
   opacity: 0.68;
 }
-.legend-region-items {
+.legend-area-items {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
@@ -1385,7 +1385,7 @@ text.legend-mid {
   margin: 0;
   list-style: none;
 }
-.legend-region-items > li {
+.legend-area-items > li {
   display: flex;
   gap: 6px;
   align-items: center;

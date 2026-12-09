@@ -26,138 +26,130 @@ export const SERIES = [
 ] as const
 
 /**
- * The five Danish regions, and the provinces each one holds.
+ * The four areas of Denmark, and the provinces each one holds.
  *
- * Not an invention of this dashboard: Denmark's statistical geography is a
- * two-level hierarchy — five *regioner* (NUTS2) divided into eleven
- * *landsdele* (NUTS3) — and a province carries its region in the first four
- * characters of its code, so `DK011` belongs to `DK01`. The dataset ships
- * only the eleven, so the five are reconstructed here from the codes.
+ * Not the five statistical *regioner* (NUTS2) but the four parts of the
+ * country a reader actually meets: the capital, the rest of Zealand, the
+ * island of Funen, and the Jutland peninsula. Two of them happen to coincide
+ * with NUTS2 regions and two do not — Jutland runs across three of them, and
+ * Funen is the other half of the one South Jutland belongs to — so the
+ * grouping is written out here rather than read off the province codes.
  *
- * The provinces are listed within each region in code order, which for the
- * Capital Region runs centre outwards: the city, its suburbs, the commuter
- * belt beyond, then Bornholm. The palette below follows that order into
- * lightness, so the darkest shade of a family is its innermost province.
+ * "Area" rather than "region" throughout, because `controls.regions` already
+ * means the provinces a reader has picked.
+ *
+ * Provinces are listed within an area in code order, which is the order
+ * Danmarks Statistik uses and which happens to be meaningful both times it
+ * has to carry four: centre outwards in the capital — the city, its suburbs,
+ * the commuter belt, then Bornholm — and south to north up Jutland. The
+ * palette below follows that order into lightness, so the darkest shade of an
+ * area is its innermost or its southernmost province.
  */
-export const REGIONS = [
+export const AREAS = [
   {
-    key: 'DK01',
+    key: 'capital',
     name: 'Capital Region',
     da: 'Hovedstaden',
-    /** The hue family this region's provinces are drawn in. */
-    hue: 'blue',
+    /** The hue family this area's provinces are drawn in. */
+    hue: 'slate',
     codes: ['DK011', 'DK012', 'DK013', 'DK014'],
   },
   {
-    key: 'DK02',
+    key: 'zealand',
     name: 'Zealand',
     da: 'Sjælland',
     hue: 'magenta',
     codes: ['DK021', 'DK022'],
   },
   {
-    key: 'DK03',
-    name: 'Southern Denmark',
-    da: 'Syddanmark',
-    hue: 'ochre',
-    codes: ['DK031', 'DK032'],
+    key: 'funen',
+    name: 'Funen',
+    da: 'Fyn',
+    hue: 'green',
+    codes: ['DK031'],
   },
   {
-    key: 'DK04',
-    name: 'Central Jutland',
-    da: 'Midtjylland',
-    hue: 'red',
-    codes: ['DK041', 'DK042'],
-  },
-  {
-    key: 'DK05',
-    name: 'North Jutland',
-    da: 'Nordjylland',
-    hue: 'lime',
-    codes: ['DK050'],
+    key: 'jutland',
+    name: 'Jutland',
+    da: 'Jylland',
+    hue: 'red to yellow',
+    codes: ['DK032', 'DK041', 'DK042', 'DK050'],
   },
 ] as const
 
-export type Region = (typeof REGIONS)[number]
+export type Area = (typeof AREAS)[number]
 
-/** A province's region key, read straight off its NUTS3 code. */
-export const regionKeyOf = (nuts3: string) => nuts3.slice(0, 4)
-
-const REGION_BY_KEY = new Map<string, Region>(REGIONS.map((r) => [r.key, r]))
-
-/** The region a province belongs to, or undefined for an unknown code. */
-export const regionOf = (nuts3: string): Region | undefined =>
-  REGION_BY_KEY.get(regionKeyOf(nuts3))
+/** The area a province belongs to. */
+export const AREA_OF: ReadonlyMap<string, Area> = new Map(
+  AREAS.flatMap((area) => area.codes.map((code) => [code, area] as const)),
+)
 
 /**
- * Province identity colours — the eleven landsdele, grouped by region.
+ * Province identity colours — the eleven landsdele, grouped by area.
  *
- * **One hue family per region, one shade of it per province.** The Capital
- * Region is four blues, Zealand two magentas, Southern Denmark two ochres,
- * Central Jutland two reds, North Jutland one lime. This is the whole idea:
- * eleven unrelated colours make a reader match each mark against each of
- * eleven legend chips, which is a search; eleven colours in five families
- * make them place the mark in a region first and only then pick among two to
- * four shades, which is two easy steps instead of one hard one. It also means
- * a chart shows regional structure without being asked to — the Capital
- * Region reads as a block of blue wherever its four provinces sit together.
+ * **These eleven were chosen by hand and supplied directly.** Earlier versions
+ * of this palette were solved numerically against the criteria in
+ * `scripts/validate_palette.js`; this one was not, and it does not meet them.
+ * The constants below are the brief now. What follows is what they measure, so
+ * that whoever reads this knows what the charts are and are not doing.
  *
- * Within a family, darker is further in: City of Copenhagen is the deepest
- * blue, Bornholm the palest.
+ * **Grouping.** The Capital Region is four muted slates (hue 227-244, chroma
+ * only 9-18 — far greyer than the other areas), Zealand two magentas (343,
+ * 349), Funen a single green (155). Jutland is *not* one hue family: it runs
+ * red at the south (scab, hue 30) through rust (46) to yellow-green at the
+ * north (bile 110, pus 96). The four-families-four-areas rule described below
+ * therefore holds for three areas out of four, and a reader who learns "one
+ * area, one colour" will be wrong about Jutland.
  *
- * **The shades are solved for, not picked.** Grouping by hue costs perceptual
- * distance — that is the trade it makes — so what is left is spent carefully:
- * maximise the smallest CIELAB ΔE between *any* two provinces under normal
- * vision and under simulated protanopia, deuteranopia and tritanopia at once,
- * subject to every colour clearing the contrast floor against the light paper,
- * every family reading as a lightness ramp of one hue, and no colour turning
- * neon. The result holds ΔE >= 20 in all four views, which is where the
- * ungrouped palette it replaces stood — the grouping is free. For comparison,
- * the notebook's hand-picked eleven collapse to ΔE 1.9 under protanopia, where
- * its brown and red become the same colour.
+ * **Lightness runs L* 10 to L* 84**, much wider than the L* 40-71 band used
+ * before. Three colours fail the 2.2:1 contrast floor against the light paper:
+ * sterile `#a3cedc` at 1.65:1, bile `#a6b828` at 2.15:1 and pus `#e8d36b` at
+ * 1.47:1. As thin line strokes those three are faint on white.
  *
- * Two further properties:
+ * **Colour-blind separation is the real cost.** Measured worst pairs:
  *
- * - **East is cool, west is warm.** The two island regions take the blues and
- *   magentas, the three mainland ones the ochres, reds and lime, so the Great
- *   Belt split is still legible from temperature alone — a second, redundant
- *   encoding of research question 2, now nested inside the regional one.
- * - **The light surface only.** These are drawn on paper in every view that
- *   uses them; the globe is the one dark ground in the dashboard and it
- *   encodes magnitude with `SEQ_RED`, not identity. So the dark-surface
- *   contrast floor is not a constraint here, which is what makes a navy deep
- *   enough to anchor a four-step family possible at all.
+ * | view         | worst dE | pair            |
+ * | ------------ | -------- | --------------- |
+ * | normal       | 19.2     | pond / bruise   |
+ * | protanopia   | **6.2**  | bruise / pepto  |
+ * | deuteranopia | 10.5     | pond / clot     |
+ * | tritanopia   | 8.7      | pond / gangrene |
  *
- * Colour still never carries identity on its own: every chart that uses this
- * map also labels its marks directly, lists the names in a legend grouped by
- * region, and offers the table view. Re-check any change with
- * `node scripts/validate_palette.js`.
+ * The brief asks for 15. At dE 6.2 a red-blind reader cannot tell North
+ * Zealand from West and South Zealand — one a Capital Region province and one
+ * a Zealand province, so the area grouping does not rescue it either. The
+ * previous palette held 16.7 in every view. `validate_palette.js` reports
+ * these as failures; they are real, not a stale threshold.
+ *
+ * Because of that, the direct labelling matters more here than it did before,
+ * not less: every mark is labelled in place, the legend names each province
+ * under its area, and every chart has a table view. Colour is decoration on
+ * top of those; it is not reliably carrying identity for every reader.
  */
 export const PROVINCE_COLOR: Record<string, string> = {
-  // Capital Region — blues, deepest at the centre
-  DK011: '#122b9e', // City of Copenhagen — deep blue
-  DK012: '#165d9e', // Copenhagen Suburbs — steel blue
-  DK013: '#1d89e6', // North Zealand — bright blue
-  DK014: '#94a7e3', // Bornholm — pale periwinkle
+  // Capital Region — muted slates, lightening outwards from the centre
+  DK011: '#0b1d26', // City of Copenhagen — sludge
+  DK012: '#2a5c6a', // Copenhagen Suburbs — pond
+  DK013: '#5e8b9e', // North Zealand — bruise
+  DK014: '#a3cedc', // Bornholm — sterile
   // Zealand — magentas
-  DK021: '#991472', // East Zealand — deep magenta
-  DK022: '#ec5e9d', // West and South Zealand — rose
-  // Southern Denmark — ochres
-  DK031: '#82670e', // Funen — dark ochre
-  DK032: '#b59c4b', // South Jutland — sand
-  // Central Jutland — reds
-  DK041: '#621d17', // West Jutland — maroon
-  DK042: '#d0403a', // East Jutland — red
-  // North Jutland — lime
-  DK050: '#8ab61c', // North Jutland — lime
+  DK021: '#6e1e52', // East Zealand — clot
+  DK022: '#d978a8', // West and South Zealand — pepto
+  // Funen — green, on its own
+  DK031: '#1e6b43', // Funen — gangrene
+  // Jutland — red at the south running to yellow-green at the north
+  DK032: '#4a0e0e', // South Jutland — scab
+  DK041: '#9e3b18', // West Jutland — rust
+  DK042: '#a6b828', // East Jutland — bile
+  DK050: '#e8d36b', // North Jutland — pus
 }
 
 /**
- * Fixed drawing and legend order: region by region, east to west, and within
- * a region in code order — which is the order `REGIONS` already lists, so the
- * two can never drift apart.
+ * Fixed drawing and legend order: area by area, east to west, and within an
+ * area in code order — which is the order `AREAS` already lists, so the two
+ * can never drift apart.
  */
-export const PROVINCE_ORDER = REGIONS.flatMap((r) => r.codes as readonly string[])
+export const PROVINCE_ORDER = AREAS.flatMap((a) => a.codes as readonly string[])
 
 export const provinceColor = (nuts3: string) => PROVINCE_COLOR[nuts3] ?? MUTED
 

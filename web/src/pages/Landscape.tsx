@@ -8,7 +8,7 @@ import { useMeasure } from '../components/useMeasure'
 import { useDataset } from '../data/DataContext'
 import { fmtRatio } from '../data/format'
 import { isLowSample, ratioOf, slice } from '../data/selectors'
-import { PROVINCE_ORDER, provinceColor, regionOf } from '../design/palette'
+import { AREA_OF, PROVINCE_ORDER, provinceColor } from '../design/palette'
 import { useAnimatedYear, usePlayback } from '../state/playback'
 import { oneBasis, oneProperty, useControls } from '../state/useControls'
 import {
@@ -26,10 +26,10 @@ const ZOOM_STEP = 0.78
 /** Axis ticks read as 2, 4, 6 — not as 2.00, which is a tooltip's job. */
 const fmtTick = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1))
 
-const INFO = `Bar height is the average sale price in that province and year divided by the average annual family income in the same province and year — the number of whole years of income a home costs, with nothing saved and nothing spent. Depth is time: 1995 stands nearest the reader and 2024 at the far end, in five-year steps plus the final year. The eleven figures are the eleven provinces, one at the head of each lane, and they do not move: what grows is the landscape in front of them. The height scale is the same for every province and every year, and it is re-solved whenever the property type, household or income basis changes, so bars are comparable across the whole view but not across two different settings of the filters. Province colours are the same eleven used by every other view here, and they are grouped by region: one hue family per Danish region, one shade of it per province — blues for the Capital Region, magentas for Zealand, ochres for Southern Denmark, reds for Central Jutland, lime for North Jutland. Neighbouring lanes in the same region are therefore shades of one colour, which is what makes the eleven readable across the width of the scene. Within that grouping the shades were solved for maximum perceptual distance under normal vision and under simulated protanopia, deuteranopia and tritanopia at once. Colour never carries identity alone: each lane is named in front of its figure, the legend names every province under its region, and the table view carries the numbers.`
+const INFO = `Bar height is the average sale price in that province and year divided by the average annual family income in the same province and year — the number of whole years of income a home costs, with nothing saved and nothing spent. Depth is time: 1995 stands nearest the reader and 2024 at the far end, in five-year steps plus the final year. The eleven figures are the eleven provinces, one at the head of each lane, and they do not move: what grows is the landscape in front of them. The height scale is the same for every province and every year, and it is re-solved whenever the property type, household or income basis changes, so bars are comparable across the whole view but not across two different settings of the filters. Province colours are the same eleven used by every other view here, and they are grouped by area: one hue family per part of the country, one shade of it per province — muted slates for the Capital Region, magentas for the rest of Zealand, green for Funen, and a red-to-yellow run across Jutland. Neighbouring lanes in the same area are therefore shades of one colour, so the scene reads left to right as the country does: a slate block, then magenta, a single green lane for Funen, then Jutland shifting from deep red in the south to yellow in the north. These shades were chosen by hand rather than solved for perceptual distance, and several pairs are close under colour blindness, so the lane labels rather than the colours are what identify a province. Colour never carries identity alone: each lane is named in front of its figure, the legend names every province under its area, and the table view carries the numbers.`
 
 const HINT =
-  'Press play, or drag the year slider, to grow the landscape from 1995 to 2024 — a row finishes rising exactly as the playhead reaches its year. Drag to orbit, scroll to zoom, hover a bar or a figure to read a province, and press ⌂ to come back to the opening view.'
+  'Press play, or drag the year slider, to grow the landscape from 1995 to 2024. A row finishes rising exactly as the playhead reaches its year. Drag to orbit, scroll to zoom, hover a bar or a figure to read a province, and press ⌂ to come back to the opening view.'
 
 /**
  * The landscape: eleven provinces across, seven snapshots of thirty years
@@ -322,13 +322,13 @@ export function Landscape() {
                               <div className="tip-da">{hover.da}</div>
                               <dl>
                                 {/*
-                                  The region first: it is what the colour of
-                                  the lane says, so the tooltip confirms the
+                                  The area first: it is what the colour of the
+                                  lane says, so the tooltip confirms the
                                   reading rather than starting a new one.
                                 */}
                                 <div className="tip-pair">
-                                  <dt>Region</dt>
-                                  <dd>{regionOf(hover.code)?.name ?? '—'}</dd>
+                                  <dt>Area</dt>
+                                  <dd>{AREA_OF.get(hover.code)?.name ?? '—'}</dd>
                                 </div>
                                 <div className="tip-pair">
                                   <dt>Year</dt>

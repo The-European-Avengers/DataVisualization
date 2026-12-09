@@ -114,9 +114,9 @@ export function Bubble() {
         match every other province chart, and clicking a name pins that
         province here and everywhere else.
 
-        Grouped by region rather than sorted by name, because the colours are
-        assigned by region: the five clusters are the five hue families, so
-        the key explains the palette as well as decoding it.
+        Grouped by area rather than sorted by name, because the colours are
+        assigned by area: the four clusters are the four hue families, so the
+        key explains the palette as well as decoding it.
       */
       legend={
         <ProvinceLegend

@@ -52,7 +52,7 @@ Review notes from the professor, and what was done about each.
 | 1 | Dot navigation on the right, globe on top, hover shows the title, click jumps, current highlighted, prev/next arrows that appear on hover | Done — `components/DotNav.tsx`, fed by `nav.ts`; also binds the arrow keys, and carries the query string across every jump so filters survive |
 | 2 | Fit the chart to the screen, responsive, no scrolling | Done — chart pages and the builder are one viewport tall (`.page-fit`); `ChartFrame` measures its plot box and every chart sizes rows, panels and marks from it. Short viewports shed chrome; below 760px the page scrolls again |
 | 3 | Smoother, better-paced animation | Done — `state/playback.tsx` replaces the 420 ms `setInterval` with a continuous playhead. Charts interpolate between calendar years, so playback and slider drags are one motion. 2.5 years/s, with 0.5×/1×/2× |
-| 4 | Colour the bubble chart as in the notebook; review all colours for consistency and colourblind safety; update the info text to match | Done — new 11-province palette (`design/palette.ts`), cool = east, warm = west. **The audit found the existing 8-slot palette failing its own brief** (see below). Info text rewritten |
+| 4 | Colour the bubble chart as in the notebook; review all colours for consistency and colourblind safety; update the info text to match | Done — 11-province palette (`design/palette.ts`), grouped by area: slates for the Capital Region, magentas for Zealand, green for Funen, red-to-yellow for Jutland. **The audit found the existing 8-slot palette failing its own brief** (see below). Info text rewritten |
 | 5 | Add the families count to the globe (it is families, not population) | Done — the measure is labelled "Number of families" and the stale "not in the dataset yet" note is replaced |
 | 6 | Normalisation toggles where they are needed | Done — a `Normalise` control (raw / per 1,000 families) on the globe's count measures and the bubble chart; the builder exposes "Sales per 1,000 families" as a measure |
 | 7 | Smooth globe zoom | Done — the +/− buttons ease the orbit distance over 440 ms instead of jumping; wheel zoom slowed to run through the existing damping |
@@ -130,12 +130,39 @@ own colourblind-safety brief: the violet sat ΔE 7.4 from the blue under
 deuteranopia, the red ΔE 9.7 from the orange under tritanopia, and the yellow
 cleared only 2.1:1 contrast on the light paper. Slots 4, 7 and 8 were re-solved,
 keeping each slot's hue family, and now hold ΔE ≥ 11.5 in all four views. The
-new 11-province palette was solved the same way and holds ΔE ≥ 20.7 — for
-comparison, the notebook's hand-picked eleven collapse to ΔE 1.9 under
-protanopia, where its brown and red become the same colour. Eleven categories
-still cannot be made perfectly safe, so colour never carries identity alone:
-every mark is directly labelled, the legends name every province, and the table
-view carries the numbers. Re-run the validator before changing any colour.
+11-province palette, by contrast, is hand-picked rather than solved and holds
+only **ΔE 6.2 under protanopia** (see below) — for comparison, the notebook's hand-picked eleven collapse to ΔE 1.9
+under protanopia, where its brown and red become the same colour. Eleven
+categories still cannot be made perfectly safe, so colour never carries
+identity alone: every mark is directly labelled, the legends name every
+province under its area, and the table view carries the numbers. Re-run the
+validator before changing any colour.
+
+**The province palette is hand-picked and does not meet the brief.** Earlier
+revisions were solved against `validate_palette.js`; the shipped eleven were
+supplied directly. They are the brief now, and the validator reports what they
+cost rather than being relaxed to fit:
+
+| view | worst ΔE | pair |
+| --- | --- | --- |
+| normal | 19.2 | pond / bruise |
+| protanopia | **6.2** | bruise / pepto |
+| deuteranopia | 10.5 | pond / clot |
+| tritanopia | 8.7 | pond / gangrene |
+
+The bar is 15; the previous solved palette held 16.7 in all four views. At ΔE
+6.2 a red-blind reader cannot tell North Zealand from West and South Zealand,
+and because those are in different areas the grouping does not recover it.
+Three colours also miss the 2.2:1 contrast floor (sterile 1.65:1, bile 2.15:1,
+pus 1.47:1), so they read faint as thin strokes on white. Jutland is no longer
+a single hue family — it runs red through rust to yellow-green — so "one area,
+one colour" holds for three areas out of four.
+
+That makes the non-colour cues load-bearing rather than redundant: every mark
+is labelled in place, the legends name each province under its area, and every
+chart has a table view. For the record of how the earlier palette got to 16.7
+— re-spacing the four hue families bought far more than darkening did — see
+PLAN.md §2.3 and the git history of `design/palette.ts`.
 
 **The story page is an animated explainer, not a video file.** It plays on a
 timeline with chapters, a scrubber and annotations that appear as the playhead

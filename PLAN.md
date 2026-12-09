@@ -64,7 +64,7 @@ in a component.
 --accent         #2a78d6   links, active nav, focus ring
 ```
 
-### 2.3 Data palette (validated; province colours grouped by region)
+### 2.3 Data palette (validated; province colours grouped by area)
 
 Categorical slots, in fixed order, never cycled:
 
@@ -82,40 +82,66 @@ dark ground in the dashboard.
 
 Binary comparisons use slots 1 and 2 (east/west, house/flat, couples/singles).
 
-**Province identity colours are grouped by region.** Denmark's eleven *landsdele*
-(NUTS3) sit inside five *regioner* (NUTS2), and a province carries its region in
-the first four characters of its code. Each region gets one hue family and each of
-its provinces one shade of that family, darkest innermost:
+**Province identity colours are grouped by area.** Not by the five statistical
+*regioner* (NUTS2) but by the four parts of the country a reader actually meets:
+the capital, the rest of Zealand, the island of Funen, and the Jutland peninsula.
+Each area gets one hue family and each of its provinces one shade of that family,
+darkest innermost (capital) or southernmost (Jutland):
 
-| Region | Hue | Provinces |
+| Area | Hue | Provinces |
 | --- | --- | --- |
-| DK01 Capital Region | blue | City of Copenhagen · Copenhagen Suburbs · North Zealand · Bornholm |
-| DK02 Zealand | magenta | East Zealand · West and South Zealand |
-| DK03 Southern Denmark | ochre | Funen · South Jutland |
-| DK04 Central Jutland | red | West Jutland · East Jutland |
-| DK05 North Jutland | lime | North Jutland |
+| Capital Region | slate | City of Copenhagen · Copenhagen Suburbs · North Zealand · Bornholm |
+| Zealand | magenta | East Zealand · West and South Zealand |
+| Funen | green | Funen |
+| Jutland | red → yellow | South Jutland · West Jutland · East Jutland · North Jutland |
 
-Eleven unrelated colours force an eleven-way legend match on every mark; five
-families turn that into a five-way match and then a two-to-four-way one, and a
-chart shows regional structure without being asked to. The eastern regions keep
-the cool hues and the western ones the warm, so the Great Belt split of research
-question 2 stays readable from temperature alone, nested inside the regional one.
+Eleven unrelated colours force an eleven-way legend match on every mark; four
+families turn that into a four-way match and then a one-to-four-way one, and a
+chart shows the shape of the country without being asked to — Jutland reads as a
+warm run wherever its four provinces sit together, and Funen, the island between the
+two halves, is the one province that is nobody's shade.
 
-The eleven shades are solved, not picked, against the criteria in
-`scripts/validate_palette.js`: maximise the smallest
-CIELAB ΔE between any two provinces under normal vision and under simulated
-protanopia, deuteranopia and tritanopia at once, subject to a contrast floor on the
-light paper, a lightness ramp within each family, and a chroma cap so nothing turns
-neon. The shipped set holds **ΔE ≥ 19.8 in all four views** — the ungrouped palette
-it replaced held ΔE ≥ 20.8, so the grouping costs about one ΔE unit. Province
-colours are drawn only on paper; the globe is the one dark ground and encodes
-magnitude with the red ramp, so the dark-surface floor does not constrain them.
+**The shades were chosen by hand, not solved.** Earlier revisions of this
+palette were optimised against `scripts/validate_palette.js`; the shipped one
+was supplied directly and does not meet that brief. The hexes in
+`design/palette.ts` are the brief now, and the validator's job is to report
+honestly what they cost rather than to be relaxed until they pass.
+
+What they measure, worst pair per view:
+
+| view | worst ΔE | pair |
+| --- | --- | --- |
+| normal | 19.2 | pond / bruise |
+| protanopia | **6.2** | bruise / pepto |
+| deuteranopia | 10.5 | pond / clot |
+| tritanopia | 8.7 | pond / gangrene |
+
+The bar is 15, and the previous palette held 16.7 in every view. At ΔE 6.2 a
+red-blind reader cannot separate North Zealand from West and South Zealand;
+those sit in different areas, so the grouping does not recover it. Three
+colours also miss the 2.2:1 contrast floor on the light paper — sterile
+`#a3cedc` at 1.65:1, bile `#a6b828` at 2.15:1, pus `#e8d36b` at 1.47:1 — which
+makes them faint as thin line strokes.
+
+Two structural notes. Jutland is no longer one hue family: it runs red (hue 30)
+through rust (46) to yellow-green (110, 96), so "one area, one colour" holds
+for three areas out of four. And lightness now spans L\* 10 to L\* 84 rather
+than the L\* 40-71 band, so the palette is no longer uniformly soft.
+
+Province colours are drawn only on paper; the globe is the one dark ground and
+encodes magnitude with the red ramp, so the dark-surface floor does not
+constrain them.
+
+**This palette does not encode the Great Belt.** The earlier one split cool east
+from warm west; four areas cut across that line — Funen is west and green, Zealand
+is east and magenta — so side is carried only by the two charts that ask about it
+(`SIDE_COLOR`, slots 1 and 2) and by the inset map.
 
 **11 categories is still past the 8-slot colourblind-safe limit**, so colour is
 never the only cue:
 
 - **Line chart (3) and bubble (5):** every province keeps its colour, and each is
-  also labelled directly (line ends) or named in a region-grouped legend that
+  also labelled directly (line ends) or named in an area-grouped legend that
   doubles as a picker; hover or pick to drop the rest.
 - **Small multiples (4):** 11 panels, 2 colours inside each panel (price vs
   income), plus a dot in the province's own colour beside each panel title — the
