@@ -64,12 +64,16 @@ in a component.
 --accent         #2a78d6   links, active nav, focus ring
 ```
 
-### 2.3 Data palette (keep as-is — it is already validated)
+### 2.3 Data palette (validated; province colours grouped by region)
 
 Categorical slots, in fixed order, never cycled:
 
-`#2a78d6` blue · `#eb6834` orange · `#1baf7a` aqua · `#eda100` yellow ·
-`#e87ba4` magenta · `#008300` green · `#6250d6` violet · `#e34948` red
+`#2a78d6` blue · `#eb6834` orange · `#1baf7a` aqua · `#989d08` olive ·
+`#e87ba4` magenta · `#008300` green · `#9062aa` violet · `#ad302b` red
+
+(Slots 4, 7 and 8 were re-solved after the validator caught the originals: the old
+violet sat ΔE 7.4 from the blue under deuteranopia, the old red ΔE 9.7 from the
+orange under tritanopia, and the old yellow cleared only 2.1:1 on the light paper.)
 
 Sequential (choropleth, heatmap): single blue ramp, light → dark,
 `#cde2fb → #0d366b`. The globe's prisms use its twin in red, `#fcdbd4 → #5c1a10`,
@@ -78,14 +82,47 @@ dark ground in the dashboard.
 
 Binary comparisons use slots 1 and 2 (east/west, house/flat, couples/singles).
 
-**Hard rule, already flagged in the notebook: 11 provinces is more than the 8-slot
-colourblind-safe limit.** No chart gets an 11-colour legend. Instead:
+**Province identity colours are grouped by region.** Denmark's eleven *landsdele*
+(NUTS3) sit inside five *regioner* (NUTS2), and a province carries its region in
+the first four characters of its code. Each region gets one hue family and each of
+its provinces one shade of that family, darkest innermost:
 
-- **Line chart (3) and bubble (5):** all series drawn in `--grid` grey; the hovered or
-  selected province is painted in slot 1 and directly labelled. Max 3 simultaneously
-  emphasised (the all-pairs cap).
-- **Small multiples (4):** 11 panels, 2 colours inside each panel (price vs income).
+| Region | Hue | Provinces |
+| --- | --- | --- |
+| DK01 Capital Region | blue | City of Copenhagen · Copenhagen Suburbs · North Zealand · Bornholm |
+| DK02 Zealand | magenta | East Zealand · West and South Zealand |
+| DK03 Southern Denmark | ochre | Funen · South Jutland |
+| DK04 Central Jutland | red | West Jutland · East Jutland |
+| DK05 North Jutland | lime | North Jutland |
+
+Eleven unrelated colours force an eleven-way legend match on every mark; five
+families turn that into a five-way match and then a two-to-four-way one, and a
+chart shows regional structure without being asked to. The eastern regions keep
+the cool hues and the western ones the warm, so the Great Belt split of research
+question 2 stays readable from temperature alone, nested inside the regional one.
+
+The eleven shades are solved, not picked, against the criteria in
+`scripts/validate_palette.js`: maximise the smallest
+CIELAB ΔE between any two provinces under normal vision and under simulated
+protanopia, deuteranopia and tritanopia at once, subject to a contrast floor on the
+light paper, a lightness ramp within each family, and a chroma cap so nothing turns
+neon. The shipped set holds **ΔE ≥ 19.8 in all four views** — the ungrouped palette
+it replaced held ΔE ≥ 20.8, so the grouping costs about one ΔE unit. Province
+colours are drawn only on paper; the globe is the one dark ground and encodes
+magnitude with the red ramp, so the dark-surface floor does not constrain them.
+
+**11 categories is still past the 8-slot colourblind-safe limit**, so colour is
+never the only cue:
+
+- **Line chart (3) and bubble (5):** every province keeps its colour, and each is
+  also labelled directly (line ends) or named in a region-grouped legend that
+  doubles as a picker; hover or pick to drop the rest.
+- **Small multiples (4):** 11 panels, 2 colours inside each panel (price vs
+  income), plus a dot in the province's own colour beside each panel title — the
+  only thread tying this grid to the identity palette.
 - **Choropleth (1), heatmap (6), spikes:** sequential ramp — magnitude, not identity.
+- **Landscape:** one lane per province, named on the ground beside its figure.
+- Every chart carries a table view with the numbers.
 
 **The hero's one departure is the hue, not the construction.** The globe's prisms run
 a single-hue ramp like every other magnitude encoding here, but in red and read from its

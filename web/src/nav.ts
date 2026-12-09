@@ -28,6 +28,12 @@ export const STOPS: Stop[] = [
     title: 'Why the line bends: the crash of 2008 and the tax freeze',
     kind: 'page',
   },
+  {
+    path: '/landscape',
+    label: 'The landscape',
+    title: 'Eleven provinces, thirty years deep: the climb seen as terrain',
+    kind: 'page',
+  },
   ...CHARTS.map<Stop>((c) => ({
     path: `/chart/${c.slug}`,
     label: c.nav,
@@ -35,12 +41,6 @@ export const STOPS: Stop[] = [
     kind: 'chart',
     num: c.num,
   })),
-  {
-    path: '/build',
-    label: 'Build a chart',
-    title: 'Pick a chart type and two variables, and plot it yourself',
-    kind: 'page',
-  },
 ]
 
 export const stopIndex = (pathname: string) => {

@@ -29,9 +29,13 @@ const SHIPPED = {
     '#2a78d6', '#eb6834', '#1baf7a', '#989d08',
     '#e87ba4', '#008300', '#9062aa', '#ad302b',
   ],
+  /* Grouped by region: four blues, two magentas, two ochres, two reds, lime. */
   provinces: [
-    '#2a78d6', '#811ed2', '#20b9df', '#65548c', '#aa189b', '#bc8fa8',
-    '#eb6834', '#98b71a', '#88494f', '#e6241a', '#d77e75',
+    '#122b9e', '#165d9e', '#1d89e6', '#94a7e3', // Capital Region
+    '#991472', '#ec5e9d',                       // Zealand
+    '#82670e', '#b59c4b',                       // Southern Denmark
+    '#621d17', '#d0403a',                       // Central Jutland
+    '#8ab61c',                                  // North Jutland
   ],
 }
 

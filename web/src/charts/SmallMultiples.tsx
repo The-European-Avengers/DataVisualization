@@ -7,7 +7,7 @@ import { Tooltip } from '../components/Tooltip'
 import { useTip } from '../components/useTip'
 import { useDataset } from '../data/DataContext'
 import { incomeOf, byProvince, slice } from '../data/selectors'
-import { INCOME_COLOR, PRICE_COLOR } from '../design/palette'
+import { INCOME_COLOR, PRICE_COLOR, provinceColor } from '../design/palette'
 import {
   oneBasis,
   oneProperty,
@@ -209,7 +209,21 @@ export function SmallMultiples() {
                     })`}
                     className="panel"
                   >
-                    <text className="panel-title" x={M.left} y={13}>
+                    {/*
+                      A dot in the province's own colour before its name. The
+                      panel itself spends colour on price against income, so
+                      the dot is the only thing tying this grid to the rest of
+                      the dashboard: the same province is the same colour in
+                      the line chart, the bubbles and the landscape, and the
+                      dots of one region are shades of one hue.
+                    */}
+                    <circle
+                      cx={M.left + 3}
+                      cy={9.5}
+                      r={3.5}
+                      fill={provinceColor(code)}
+                    />
+                    <text className="panel-title" x={M.left + 12} y={13}>
                       {provinceByCode.get(code)!.name}
                     </text>
                     {ticks.map((t) => (

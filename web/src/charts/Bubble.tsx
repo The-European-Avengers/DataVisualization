@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { extent, max } from 'd3-array'
 import { scaleLog, scaleSqrt } from 'd3-scale'
 import { ChartFrame } from '../components/ChartFrame'
+import { ProvinceLegend } from '../components/ProvinceLegend'
 import { Tooltip } from '../components/Tooltip'
 import { useTip } from '../components/useTip'
 import { useDataset } from '../data/DataContext'
@@ -74,6 +75,9 @@ export function Bubble() {
   const frame = useMemo(() => atFracYear(series, frac), [series, frac])
   const current = frame.filter((r) => showsRegion(controls, r.nuts3))
 
+  /** Which provinces the legend has to carry. */
+  const drawn = useMemo(() => new Set(frame.map((r) => r.nuts3)), [frame])
+
   const table = (
     <table className="data-table">
       <thead>
@@ -109,39 +113,33 @@ export function Bubble() {
         Eleven coloured bubbles need a key. It doubles as a picker: the colours
         match every other province chart, and clicking a name pins that
         province here and everywhere else.
+
+        Grouped by region rather than sorted by name, because the colours are
+        assigned by region: the five clusters are the five hue families, so
+        the key explains the palette as well as decoding it.
       */
       legend={
-        <ul className="legend legend-wrap">
-          {frame
-            .slice()
-            .sort((a, b) =>
-              provinceByCode
-                .get(a.nuts3)!
-                .name.localeCompare(provinceByCode.get(b.nuts3)!.name),
-            )
-            .map((r) => (
-              <li key={r.nuts3}>
-                <button
-                  type="button"
-                  className={`legend-pick${
-                    controls.regions.includes(r.nuts3) ? ' is-active' : ''
-                  }`}
-                  aria-pressed={controls.regions.includes(r.nuts3)}
-                  onPointerEnter={() => setHovered(r.nuts3)}
-                  onPointerLeave={() => setHovered(null)}
-                  onClick={() =>
-                    set({ regions: toggleRegion(controls, r.nuts3) })
-                  }
-                >
-                  <span
-                    className="swatch"
-                    style={{ background: provinceColor(r.nuts3) }}
-                  />
-                  {provinceByCode.get(r.nuts3)!.name}
-                </button>
-              </li>
-            ))}
-        </ul>
+        <ProvinceLegend
+          includes={(code) => drawn.has(code)}
+          item={(code) => (
+            <button
+              type="button"
+              className={`legend-pick${
+                controls.regions.includes(code) ? ' is-active' : ''
+              }`}
+              aria-pressed={controls.regions.includes(code)}
+              onPointerEnter={() => setHovered(code)}
+              onPointerLeave={() => setHovered(null)}
+              onClick={() => set({ regions: toggleRegion(controls, code) })}
+            >
+              <span
+                className="swatch"
+                style={{ background: provinceColor(code) }}
+              />
+              {provinceByCode.get(code)!.name}
+            </button>
+          )}
+        />
       }
       toolbar={
         <button

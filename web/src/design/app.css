@@ -1160,7 +1160,7 @@ text.legend-mid {
 @media (width >= 900px) {
   .page-fit,
   .story-page,
-  .build-page {
+  .landscape-page {
     padding-right: 52px;
   }
 }
@@ -1354,6 +1354,43 @@ text.legend-mid {
   color: var(--text-primary);
 }
 
+/*
+  The legend grouped by region: five clusters, each a region name over the
+  provinces drawn in its hue. The clusters wrap as units, so a region never
+  splits across two rows and leaves one of its shades stranded.
+*/
+.legend-regions {
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  align-items: flex-start;
+}
+.legend-region {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-start;
+}
+.legend-region-name {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  opacity: 0.68;
+}
+.legend-region-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.legend-region-items > li {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
 /* ======================================================= chart details */
 text.series-label.is-active {
   font-weight: 700;
@@ -1387,7 +1424,7 @@ text.story-event-label {
 
 /* ============================================================ the story */
 .story-page,
-.build-page {
+.landscape-page {
   max-width: 1440px;
 }
 .story-grid {
@@ -1550,70 +1587,88 @@ text.story-event-label {
   color: var(--text-secondary);
 }
 
-/* ====================================================== build your own */
-.build-chart {
+/* ====================================================== the landscape */
+/*
+  The 3D view. Everything here is chrome around a WebGL canvas: the canvas
+  itself fills `.landscape-stage`, which is pinned to the measured plot box so
+  the renderer is never sized from a box the renderer can resize.
+*/
+.landscape-chart {
   display: flex;
   flex: 1;
   flex-direction: column;
   min-height: 0;
 }
-.build-chart .chart-body {
+.landscape-chart .chart-body {
   min-height: 0;
 }
-.build-chart .plot-area {
-  min-height: 260px;
-}
-.build-page .build-table {
-  flex: none;
-}
-.build-page .build-table .table-scroll {
-  max-height: 32vh;
-}
-.build-pickers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  align-items: flex-end;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--grid);
-}
-.build-pickers label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-.build-pickers select {
-  padding: 5px 8px;
-  font: inherit;
-  font-size: 14px;
-  color: var(--text-primary);
-  text-transform: none;
-  letter-spacing: normal;
-  background: transparent;
+.landscape-plot {
+  /*
+    A floor, because the scene has to be tall enough for a seven-row landscape
+    to be seen down; below it the chart body scrolls rather than flattening the
+    composition into a stripe.
+  */
+  min-height: 320px;
+  background: #f4f3ef;
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.build-pickers .metric-switch button {
-  color: var(--text-secondary);
-  border-color: var(--border);
+/*
+  `inset: 0` rather than `width/height: 100%`: the canvas is given exact pixel
+  dimensions by the renderer, and this box only has to be the frame it is
+  positioned against. Out of the layout flow, it also cannot feed its own size
+  back into the measurement above it.
+*/
+.landscape-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
 }
-.build-pickers .metric-switch button[aria-pressed='true'] {
-  color: #fff;
-  background: var(--accent);
+
+/* The year the landscape stands at, over the bottom-left of the scene. */
+.landscape-year {
+  position: absolute;
+  bottom: 10px;
+  left: 14px;
+  margin: 0;
+  font-size: clamp(28px, 4.4vw, 46px);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text-primary);
+  pointer-events: none;
+  opacity: 0.22;
+}
+
+/* Camera buttons, bottom right of the scene — the globe's controls on paper. */
+.scene-controls {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  gap: 5px;
+}
+.scene-controls button {
+  width: 32px;
+  height: 32px;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--surface-1) 86%, transparent);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(8px);
+}
+.scene-controls button:hover {
+  color: var(--text-primary);
   border-color: var(--accent);
 }
-.build-table {
-  margin-top: 18px;
-  font-size: 13px;
-}
-.build-table summary {
-  padding: 8px 0;
-  color: var(--text-secondary);
-  cursor: pointer;
+
+/* Eleven names is two or three wrapped rows, so the legend is kept small and
+   given its own line above the scene rather than squeezed into the header. */
+.landscape-chart .chart-legend-row {
+  margin-bottom: 8px;
 }
 
 /* The hero has to hold a headline, a measure panel and the filter bar inside

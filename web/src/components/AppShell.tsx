@@ -7,9 +7,9 @@ export function AppShell() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const dark = pathname === '/'
-  // Chart pages and the chart builder are sized to the viewport and must not
+  // Chart pages and the 3D landscape are sized to the viewport and must not
   // scroll; the globe already fills it, and the story is a scrolling essay.
-  const fit = pathname.startsWith('/chart/') || pathname === '/build'
+  const fit = pathname.startsWith('/chart/') || pathname === '/landscape'
 
   return (
     <div

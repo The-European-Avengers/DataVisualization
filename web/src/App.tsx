@@ -4,12 +4,16 @@ import { AppShell } from './components/AppShell'
 import { DataProvider } from './data/DataContext'
 import { PlaybackProvider } from './state/playback'
 import { ChartPage } from './pages/ChartPage'
-import { Build } from './pages/Build'
 
-// three.js is ~1.8 MB of the bundle and only the landing view needs it,
-// so the globe page is split out and fetched on demand.
+// three.js is ~1.8 MB of the bundle and only two views need it — the globe and
+// the landscape — so both are split out and fetched on demand. The story is
+// split for its own sake: it is a long essay nobody pays for until they open
+// it.
 const Home = lazy(() => import('./pages/Home').then((m) => ({ default: m.Home })))
 const Story = lazy(() => import('./pages/Story').then((m) => ({ default: m.Story })))
+const Landscape = lazy(() =>
+  import('./pages/Landscape').then((m) => ({ default: m.Landscape })),
+)
 
 export default function App() {
   return (
@@ -42,7 +46,14 @@ export default function App() {
                   </Suspense>
                 }
               />
-              <Route path="build" element={<Build />} />
+              <Route
+                path="landscape"
+                element={
+                  <Suspense fallback={<p className="load-state">Loading the landscape…</p>}>
+                    <Landscape />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Route>
           </Routes>
