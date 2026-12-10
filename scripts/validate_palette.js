@@ -29,12 +29,12 @@ const SHIPPED = {
     '#2a78d6', '#eb6834', '#1baf7a', '#989d08',
     '#e87ba4', '#008300', '#9062aa', '#ad302b',
   ],
-  /* Grouped by area: four blues, two magentas, a green, four reds. */
+  /* Grouped by area: four slates, two magentas, four greens, a red. */
   provinces: [
     '#0b1d26', '#2a5c6a', '#5e8b9e', '#a3cedc', // Capital Region
     '#6e1e52', '#d978a8',                       // Zealand
-    '#1e6b43',                                  // Funen
-    '#4a0e0e', '#9e3b18', '#a6b828', '#e8d36b', // Jutland
+    '#0f3b22', '#1e6b43', '#a6b828', '#e8d36b', // Jutland
+    '#9e3b18',                                  // Funen
   ],
 }
 

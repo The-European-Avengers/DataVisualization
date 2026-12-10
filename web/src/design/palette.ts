@@ -30,7 +30,7 @@ export const SERIES = [
  *
  * Not the five statistical *regioner* (NUTS2) but the four parts of the
  * country a reader actually meets: the capital, the rest of Zealand, the
- * island of Funen, and the Jutland peninsula. Two of them happen to coincide
+ * Jutland peninsula, and the island of Funen. Two of them happen to coincide
  * with NUTS2 regions and two do not — Jutland runs across three of them, and
  * Funen is the other half of the one South Jutland belongs to — so the
  * grouping is written out here rather than read off the province codes.
@@ -62,18 +62,18 @@ export const AREAS = [
     codes: ['DK021', 'DK022'],
   },
   {
-    key: 'funen',
-    name: 'Funen',
-    da: 'Fyn',
-    hue: 'green',
-    codes: ['DK031'],
-  },
-  {
     key: 'jutland',
     name: 'Jutland',
     da: 'Jylland',
-    hue: 'red to yellow',
+    hue: 'green to yellow',
     codes: ['DK032', 'DK041', 'DK042', 'DK050'],
+  },
+  {
+    key: 'funen',
+    name: 'Funen',
+    da: 'Fyn',
+    hue: 'red',
+    codes: ['DK031'],
   },
 ] as const
 
@@ -94,12 +94,13 @@ export const AREA_OF: ReadonlyMap<string, Area> = new Map(
  * that whoever reads this knows what the charts are and are not doing.
  *
  * **Grouping.** The Capital Region is four muted slates (hue 227-244, chroma
- * only 9-18 — far greyer than the other areas), Zealand two magentas (343,
- * 349), Funen a single green (155). Jutland is *not* one hue family: it runs
- * red at the south (scab, hue 30) through rust (46) to yellow-green at the
- * north (bile 110, pus 96). The four-families-four-areas rule described below
- * therefore holds for three areas out of four, and a reader who learns "one
- * area, one colour" will be wrong about Jutland.
+ * only 9-18 — far greyer than the other areas) and Zealand two magentas (343,
+ * 349). Jutland is green, dark at the south (moss, hue 153) through gangrene
+ * (155) and then warming to yellow at the north (bile, hue 110, and pus, 96).
+ * Funen, drawn last, is a single rust red (hue 46). The four-families-four-areas rule
+ * described below holds for three areas cleanly; Jutland's two northern
+ * shades have drifted far enough towards yellow that a reader who learns "one
+ * area, one colour" will read them as a ramp rather than as one hue.
  *
  * **Lightness runs L* 10 to L* 84**, much wider than the L* 40-71 band used
  * before. Three colours fail the 2.2:1 contrast floor against the light paper:
@@ -135,19 +136,26 @@ export const PROVINCE_COLOR: Record<string, string> = {
   // Zealand — magentas
   DK021: '#6e1e52', // East Zealand — clot
   DK022: '#d978a8', // West and South Zealand — pepto
-  // Funen — green, on its own
-  DK031: '#1e6b43', // Funen — gangrene
-  // Jutland — red at the south running to yellow-green at the north
-  DK032: '#4a0e0e', // South Jutland — scab
-  DK041: '#9e3b18', // West Jutland — rust
+  // Jutland — deep green at the south running to yellow at the north
+  DK032: '#0f3b22', // South Jutland — moss
+  DK041: '#1e6b43', // West Jutland — gangrene
   DK042: '#a6b828', // East Jutland — bile
   DK050: '#e8d36b', // North Jutland — pus
+  // Funen — red, on its own
+  DK031: '#9e3b18', // Funen — rust
 }
 
 /**
- * Fixed drawing and legend order: area by area, east to west, and within an
- * area in code order — which is the order `AREAS` already lists, so the two
- * can never drift apart.
+ * Fixed drawing and legend order: area by area, and within an area in code
+ * order — which is the order `AREAS` already lists, so the two can never
+ * drift apart.
+ *
+ * The areas run Capital Region, Zealand, Jutland, Funen. That is east to west
+ * for the first three; Funen then comes last rather than in its geographic
+ * place between Zealand and Jutland, so the one lane that is a single
+ * province sits at the end of the row instead of splitting the two runs of
+ * four. Nothing reads the order as a geography, and the labels carry the
+ * names, so the cost is only that the row is not a strict transect.
  */
 export const PROVINCE_ORDER = AREAS.flatMap((a) => a.codes as readonly string[])
 
